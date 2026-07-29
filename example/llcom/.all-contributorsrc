@@ -1,0 +1,73 @@
+{
+  "files": [
+    "README.md"
+  ],
+  "imageSize": 100,
+  "commit": false,
+  "contributors": [
+    {
+      "login": "whc2001",
+      "name": "whc2001",
+      "avatar_url": "https://avatars2.githubusercontent.com/u/16266909?v=4",
+      "profile": "https://github.com/whc2001",
+      "contributions": [
+        "code",
+        "bug"
+      ]
+    },
+    {
+      "login": "chenxuuu",
+      "name": "chenxuuu",
+      "avatar_url": "https://avatars3.githubusercontent.com/u/10357394?v=4",
+      "profile": "https://www.chenxublog.com/",
+      "contributions": [
+        "projectManagement"
+      ]
+    },
+    {
+      "login": "neomissing",
+      "name": "neomissing",
+      "avatar_url": "https://avatars0.githubusercontent.com/u/22003930?v=4",
+      "profile": "https://github.com/neomissing",
+      "contributions": [
+        "ideas"
+      ]
+    },
+    {
+      "login": "RYLF",
+      "name": "RuoYun",
+      "avatar_url": "https://avatars3.githubusercontent.com/u/28991981?v=4",
+      "profile": "https://github.com/RYLF",
+      "contributions": [
+        "bug"
+      ]
+    },
+    {
+      "login": "wanglong126",
+      "name": "王龙",
+      "avatar_url": "https://avatars.githubusercontent.com/u/13432299?v=4",
+      "profile": "http://www.diycms.com",
+      "contributions": [
+        "ideas",
+        "bug",
+        "code"
+      ]
+    },
+    {
+      "login": "linhongz",
+      "name": "linhongz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/49241612?v=4",
+      "profile": "https://github.com/linhongz",
+      "contributions": [
+        "ideas",
+        "bug"
+      ]
+    }
+  ],
+  "contributorsPerLine": 7,
+  "projectName": "llcom",
+  "projectOwner": "chenxuuu",
+  "repoType": "github",
+  "repoHost": "https://github.com",
+  "skipCi": true
+}

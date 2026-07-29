@@ -1,0 +1,49 @@
+name: Windows Build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        qt-version: ["6.10.3"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ matrix.qt-version }}
+          arch: win64_msvc2022_64
+          modules: qtserialport
+
+      - name: Install GoogleTest
+        shell: pwsh
+        run: '& "$env:VCPKG_INSTALLATION_ROOT\vcpkg.exe" install gtest:x64-windows'
+
+      - name: Configure
+        shell: pwsh
+        run: >
+          cmake -S . -B build/msvc -G "Visual Studio 17 2022" -A x64
+          -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake"
+
+      - name: Build
+        run: cmake --build build/msvc --config Release
+
+      - name: Test
+        run: ctest --test-dir build/msvc -C Release --output-on-failure
+
+      - name: Package portable build
+        shell: pwsh
+        run: .\scripts\package.ps1 -BuildDir build/msvc -Configuration Release -Installer None
+
+      - name: Upload portable package
+        uses: actions/upload-artifact@v4
+        with:
+          name: ComAssistant-portable
+          path: dist/ComAssistant
